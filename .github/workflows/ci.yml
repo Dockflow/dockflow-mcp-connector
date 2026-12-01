@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Bridge answers on the public endpoint
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          msgs = [
+              {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "ci", "version": "1"}}},
+              {"jsonrpc": "2.0", "method": "notifications/initialized"},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+          ]
+          p = subprocess.Popen(["node", "bin/dockflow-mcp.js", "--public"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          for m in msgs:
+              p.stdin.write(json.dumps(m) + "\n")
+              p.stdin.flush()
+          tools = None
+          for line in p.stdout:
+              try:
+                  m = json.loads(line)
+              except ValueError:
+                  continue
+              if m.get("id") == 2:
+                  tools = [t["name"] for t in m["result"]["tools"]]
+                  break
+          p.terminate()
+          assert tools and "track_container" in tools, tools
+          print("tools:", tools)
+          PY
+        timeout-minutes: 3
