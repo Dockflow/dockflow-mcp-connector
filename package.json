@@ -1,6 +1,6 @@
 {
   "name": "@dockflow/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect any stdio MCP client to the Dockflow MCP server: container tracking, shipment search and ocean bookings.",
   "type": "module",
   "bin": { "dockflow-mcp": "bin/dockflow-mcp.js" },

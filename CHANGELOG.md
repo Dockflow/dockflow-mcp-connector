@@ -2,6 +2,10 @@
 
 Releases of the hosted Dockflow MCP server (`com.dockflow/mcp`) and of the `@dockflow/mcp` bridge.
 
+## Bridge 1.0.1 (2026-12-01)
+
+- Published from GitHub Actions with npm trusted publishing and provenance. No functional change.
+
 ## Bridge 1.0.0 (2026-12-01)
 
 - First release of `@dockflow/mcp`: connects stdio MCP clients to `https://mcp.dockflow.com/mcp`, or to the no-account endpoint with `--public`.
