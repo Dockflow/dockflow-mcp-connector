@@ -61,6 +61,10 @@ More in [examples](examples/). All tools: [docs/tools.md](docs/tools.md). Change
 - Security: [SECURITY.md](SECURITY.md), [dockflow.com/trust](https://dockflow.com/trust/)
 - Dockflow: [dockflow.com](https://dockflow.com/)
 
+## Support
+
+Questions about your account or data: your Dockflow contact person or [docs.dockflow.com](https://docs.dockflow.com/). Security reports: see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT for the contents of this repository. Use of the Dockflow service is governed by the [Terms of Service](https://docs.dockflow.com/mcp/terms-of-service/).
