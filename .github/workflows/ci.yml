@@ -7,7 +7,10 @@ on:
 
 jobs:
   bridge:
-    runs-on: ubuntu-latest
+    # Fork PRs run their own code, so they stay off our runners.
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+          && 'self-hosted' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
