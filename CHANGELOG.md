@@ -2,6 +2,11 @@
 
 Releases of the hosted Dockflow MCP server (`com.dockflow/mcp`) and of the `@dockflow/mcp` bridge.
 
+## Bridge 1.0.2 (2026-12-28)
+
+- Updates `mcp-remote` to 0.19.0, which installs far fewer packages.
+- Needs Node.js 20.18.1 or newer.
+
 ## Bridge 1.0.1 (2026-12-01)
 
 - Published from GitHub Actions with npm trusted publishing and provenance. No functional change.
