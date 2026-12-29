@@ -6,7 +6,7 @@
   "bin": { "dockflow-mcp": "bin/dockflow-mcp.js" },
   "files": ["bin", "README.md", "LICENSE"],
   "engines": { "node": ">=20.18.1" },
-  "dependencies": { "mcp-remote": "0.19.0" },
+  "dependencies": { "mcp-remote": "0.19.1" },
   "keywords": ["mcp", "model-context-protocol", "dockflow", "container-tracking", "shipping", "logistics", "ocean-freight", "booking"],
   "homepage": "https://docs.dockflow.com/mcp/",
   "repository": { "type": "git", "url": "git+https://github.com/Dockflow/dockflow-mcp-connector.git" },
